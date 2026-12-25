@@ -1,0 +1,15 @@
+# Android build output and signing key (never upload the key)
+build/
+release/
+*.jks
+*.keystore
+*.apk
+# ESP32 build output
+esp32/**/build/
+*.bin
+*.elf
+# misc
+__pycache__/
+*.pyc
+.env
+test/ref

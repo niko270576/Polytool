@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Polytool simulator</title>
+<meta name="claude:search" content="Interactive browser preview of Polytool, an Android app. A simulated phone runs the app's real screens beside a test bench: its infrared codes switch a TV, a sample NFC card can be tapped, and Bluetooth typing appears on a laptop. An emulator-style demo with a pixel owl and a monochrome lime LCD look.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+html,body{margin:0;overflow-x:hidden}
+body.room{background:#24272A;color:#E9ECE4;font:17px/1.45 system-ui,sans-serif;min-height:100vh}
+.wrap{max-width:1120px;margin:auto;padding:24px 20px;display:grid;grid-template-columns:minmax(0,1fr) 392px;gap:20px 56px;align-items:start}
+.top{grid-column:1/-1}.top h1{font:700 clamp(32px,4.4vw,46px)/1 Pix,monospace;margin:0 0 6px}.top p{margin:0;max-width:66ch;color:#B9BEB6}
+.scene{display:grid;gap:22px;position:sticky;top:20px}
+.scene section{display:grid;gap:7px}
+.scene p{margin:0;font:500 20px/1.2 Pix,monospace;color:#E9ECE4}
+.tv{width:100%;aspect-ratio:16/5.8;background:#060706;border:8px solid #0B0C0D;position:relative;overflow:hidden;color:#fff;font:700 24px/1 Pix,monospace}
+.tv svg{width:100%;height:100%;display:block;opacity:0}.tv.on svg{opacity:1}
+.tv b,.tv i{position:absolute;font-style:normal;opacity:0;background:#060706;padding:6px 10px}.tv.on b{opacity:1;top:14px;right:14px;font-size:34px}.tv.on i{opacity:1;left:14px;bottom:14px}
+.tv u{position:absolute;bottom:4px;right:8px;width:8px;height:8px;background:#C8452F}.tv.on u{background:#C3D66E}.tv.hit u{background:#fff}
+.two{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:22px;align-items:end}
+.pc{width:100%;height:160px;background:#F3F4EF;border:8px solid #0B0C0D;position:relative;overflow:hidden;font:14px/1.45 monospace;padding:8px;white-space:pre-wrap;overflow-wrap:anywhere;color:#111}
+.pc.off{background:#060706;color:#8D948A}.pc svg{position:absolute;width:16px}
+.props{display:grid;gap:10px;justify-items:start}.air{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:22px;align-items:center;justify-content:start}.lamp{color:#42474A;width:92px}.lamp.on{color:#F4E27A}.lamp svg{display:block}
+.card{appearance:none;width:100%;max-width:210px;aspect-ratio:1.58;border-radius:10px;border:0;background:#E9ECE4;color:#111;font:700 22px/1.1 Pix,monospace;text-align:left;padding:12px 14px;cursor:pointer;transition:transform .2s}
+.card:focus-visible{outline:3px solid #C3D66E;outline-offset:3px}.card.go{transform:translateX(36px)}.card small{display:block;font-weight:500;font-size:18px;margin-top:6px}
+.shell{background:#0B0C0D;border:2px solid #42474A;border-radius:26px;padding:12px;width:100%;justify-self:center}
+.phone{height:min(760px,calc(100vh - 190px));min-height:520px;border-radius:14px;overflow:hidden;position:relative;transform:translateZ(0)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr);gap:12px;padding:16px 12px}.top p{font-size:15px}.scene{position:static}.scene section{display:none}.scene section.now{display:grid}.two{display:block}.bt{font-size:18px!important;color:#B9BEB6!important}.tv{width:250px}.pc{height:120px}.card{width:190px}.shell{max-width:420px;padding:8px;border-radius:20px}.phone{height:620px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+/* app */

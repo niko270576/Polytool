@@ -1,0 +1,17 @@
+</style></head><body class="room">
+<div class="wrap">
+<div class="top"><h1>Polytool simulator</h1><p>These are the real app’s screens. The TV, card, computer, radio box and lamp are simulated: nothing is sent to real devices from here.</p></div>
+<div class="scene">
+<section data-s="tv" class="now"><div class="tv" id="tv"><svg viewBox="0 0 8 4" preserveAspectRatio="none" aria-hidden="true"><path fill="#C9CCC4" d="M0 0h2v4H0z"/><path id="sky" d="M2 0h2v4H2z"/><path fill="#5E645C" d="M4 0h2v4H4z"/><path fill="#22261F" d="M6 0h2v4H6z"/></svg><b id="ch">1</b><i id="vol"></i><u></u></div><p id="tvT">TV, off. Infrared, Living room, On / Off</p></section>
+<div class="two"><section data-s="pc"><div class="pc off" id="pc"></div><p id="pcT">Computer, not connected</p></section>
+<section data-s="nfc"><button class="card" id="card" type="button">NTAG213<small>Tap to touch the phone</small></button><p id="cardT">Open NFC, Read card</p></section></div>
+<section data-s="sub"><div class="air"><button class="card" id="fob" type="button">Wireless remote<small>Tap to press its button</small></button><div class="lamp" id="lamp"><svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h6v1h1v1h1v5h-1v1H9v2H3V8H2V7H1V2h1V1h1zM4 11h4v1H4zM4 13h4v1H4z" fill="currentColor"/></svg></div></div><p id="subT">Wireless plug with a lamp, off. Open Sub-GHz</p></section>
+<section data-s="box"><div class="props"><button class="card" id="remote" type="button">Any IR remote<small>Press a button to learn</small></button><button class="card" id="rcard" type="button">125 kHz fob<small>Tap to read</small></button><button class="card" id="ikey" type="button">iButton key<small>Touch to read</small></button></div><p id="boxT">Box add-ons. Open a tool on the phone</p></section>
+<section data-s="gpio"><div class="air"><div class="lamp" id="gled"><svg viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true"><path d="M3 0h6v1h1v1h1v5h-1v1H9v2H3V8H2V7H1V2h1V1h1zM4 11h4v1H4zM4 13h4v1H4z" fill="currentColor"/></svg></div></div><p id="gpioT">An LED on pin 13 (off). Open GPIO</p></section>
+<p id="bt" class="bt">Phone Bluetooth: off</p>
+</div>
+<div class="shell"><div class="phone">
+<header class="lcd"><button id="back" aria-label="Back">◀</button><div class="lcd-t"><h1 id="title"></h1><p id="status" aria-live="polite"></p></div><canvas id="wave" aria-hidden="true"></canvas></header>
+<main id="main"></main><div id="toast" role="status"></div><div id="modal" hidden></div>
+</div></div></div>
+<input type="file" id="file" hidden>
