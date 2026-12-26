@@ -588,6 +588,7 @@
       var on = info.kiosk;
       put(key(on ? 'Kiosk is on \u2014 tap to unlock' : 'Lock the phone into Polytool (kiosk)', function () { N.kiosk(!on); }, on ? 'row pick' : 'main row'));
       put(note('Kiosk pins Polytool fullscreen and blocks other apps and the status bar. Tap again to release.'));
+      put(key('Remove System mode', function () { form('Remove System mode?', [{ note: 'Polytool stops being Device Owner and can be uninstalled. Turning it on again needs a computer.' }], 'Remove', function () { N.releaseOwner(); }); }, 'row'));
     } else {
       put(note('By default Polytool is an app that also acts as the home screen. To run it as the phone\u2019s system software \u2014 start on boot, kiosk, take over the home \u2014 set it as Device Owner. This is a one-time setup and needs a computer.'));
       put(h2('One-time setup'),

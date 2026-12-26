@@ -72,6 +72,7 @@
     hidConnect() { pc.on = true; paintPc(); send({ t: 'hid', state: 'connected', name: 'Test computer' }, 300); }, hidDisconnect() { pc.on = false; paintPc(); send({ t: 'hid', state: 'ready', name: '' }); },
     battery: () => 82, apps: () => send({ t: 'apps', list: APPS.map(n => ({ n, c: n })) }), openApp: n => send({ t: 'toast', msg: 'On the phone this would open: ' + n }),
     simOwner() { window.OWNER = true; send({ t: 'resume' }); send({ t: 'toast', msg: 'Simulation: now Device Owner.' }, 60); },
+    releaseOwner() { window.OWNER = window.KIOSK = false; send({ t: 'kiosk', on: false }); },
     kiosk(on) { if (!window.OWNER) { send({ t: 'toast', msg: 'Not Device Owner yet.' }); return; } window.KIOSK = on; send({ t: 'kiosk', on }); },
     chooseHome() { home = !home; send({ t: 'resume' }); send({ t: 'toast', msg: home ? 'Simulation: this is now the home screen.' : 'Simulation: back to the usual home screen.' }, 60); },
     tag(k, t) { tagText = k === 'off' ? '' : t; $('cardT').textContent = tagText ? 'The phone is sharing: ' + tagText : 'Open NFC, Read card'; return ''; },

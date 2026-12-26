@@ -13,3 +13,5 @@ __pycache__/
 *.pyc
 .env
 test/ref
+# Magisk module build output
+magisk/out/

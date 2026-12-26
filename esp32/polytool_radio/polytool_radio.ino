@@ -7,10 +7,13 @@
 #include "radio_core.h"
 #include "modules_core.h"
 
-// Add-on modules. Comment a line out if you did not wire that part.
-#define HAVE_IR 1    // TSOP infrared receiver on IR_RX, for learning remotes
-#define HAVE_RFID 1  // RDM6300 125 kHz reader on Serial2 (RF_RX)
-#define HAVE_IBTN 1  // Dallas 1-Wire on IBTN_PIN with a 4.7k pull-up to 3V3
+// Add-on modules. Uncomment a line ONLY for a part you have actually wired.
+// An enabled module that is not connected makes the box tell the app the tool
+// is available when it is not. These cannot be probed reliably, so they are
+// opt-in. The CC1101 (Sub-GHz) is the exception: it is detected automatically.
+//#define HAVE_IR 1    // TSOP infrared receiver on IR_RX, for learning remotes
+//#define HAVE_RFID 1  // RDM6300 125 kHz reader on Serial2 (RF_RX)
+//#define HAVE_IBTN 1  // Dallas 1-Wire on IBTN_PIN with a 4.7k pull-up to 3V3
 static const int IR_RX = 21, RF_RX = 22, IBTN_PIN = 15;
 
 #if !defined(CONFIG_BT_SPP_ENABLED)
@@ -19,6 +22,7 @@ static const int IR_RX = 21, RF_RX = 22, IBTN_PIN = 15;
 
 static bool irMode = false, rfidMode = false, ibtnMode = false;
 static uint16_t irCnt = 0;
+static bool irSkip = false; // buffer was full: ignore the rest of this press
 static uint8_t rbn = 0;
 static const int PIN_SCK = 18, PIN_MISO = 19, PIN_MOSI = 23, PIN_CS = 5, PIN_GDO0 = 4, PIN_LED = 2;
 
@@ -180,7 +184,7 @@ void command(const char* c) {
         gpioCommand(c); // allowed without the radio chip
     } else if(!strcmp(c, "IRRX")) {
 #ifdef HAVE_IR
-        stopModes(); radioIdle(); irCnt = 0; edge = micros(); tail = head;
+        stopModes(); radioIdle(); irCnt = 0; irSkip = false; edge = micros(); tail = head;
         attachInterrupt(digitalPinToInterrupt(IR_RX), irEdge, CHANGE);
         irMode = true; reply("OK IRRX");
 #else
@@ -226,6 +230,7 @@ void stopModes() {
 // Infrared learning: capture raw mark/space timings from the TSOP and send them to the app.
 static uint32_t irBuf[400];
 static uint32_t irLast = 0;
+static const uint32_t IR_GAP = 30000; // Sony and Pioneer repeat after 25 ms and need the repeats
 void IRAM_ATTR irEdge() {
     uint32_t now = micros();
     bool endedMark = digitalRead(IR_RX); // TSOP idles high; a high level now means a mark just ended
@@ -249,8 +254,9 @@ void serviceIr() {
         tail = (tail + 1) % RING;
         uint32_t d = e >> 1;
         if(irCnt == 0 && !(e & 1)) continue; // begin at the end of a mark
-        if(irCnt > 8 && d > 15000) { flushIr(); continue; }
-        if(irCnt < 400) { irBuf[irCnt++] = d; irLast = millis(); } else flushIr();
+        if(d > IR_GAP) { flushIr(); irSkip = false; continue; } // also drops short repeat frames of a held button
+        if(irSkip) continue;
+        if(irCnt < 400) { irBuf[irCnt++] = d; irLast = millis(); } else { flushIr(); irSkip = true; }
     }
     if(irCnt > 8 && millis() - irLast > 60) flushIr();
 }
@@ -332,6 +338,9 @@ void setup() {
     radioSleep();
 #ifdef HAVE_RFID
     Serial2.begin(9600, SERIAL_8N1, RF_RX, -1);
+#endif
+#ifdef HAVE_IR
+    pinMode(IR_RX, INPUT_PULLUP); // the pin's input is off after reset
 #endif
 #ifdef HAVE_IBTN
     pinMode(IBTN_PIN, INPUT);

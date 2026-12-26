@@ -33,7 +33,7 @@ Pin order differs between modules, so follow the labels of yours. Attach the ant
 
 ## Add-on modules
 
-Each is optional; the box reports to the app which ones it finds, and the app shows a tool only when its chip is present.
+Each is optional and off by default. Uncomment its `HAVE_*` line at the top of the sketch for the part you wired; the box then reports it and the app shows that tool. A module left enabled but not wired would make the box claim a tool it does not have. The CC1101 (Sub-GHz) is the one part detected automatically at runtime.
 
 | Tool | Part | ESP32 pin |
 |---|---|---|

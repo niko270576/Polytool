@@ -53,7 +53,7 @@ final class RadioLink {
                 BufferedReader in = new BufferedReader(new InputStreamReader(s.getInputStream(), "US-ASCII"));
                 write("HELLO");
                 String l;
-                while (!ended && (l = in.readLine()) != null) if (!l.isEmpty() && l.length() < 100) { if (!ended) out.onLine(l.trim()); }
+                while (!ended && (l = in.readLine()) != null) if (!l.isEmpty() && l.length() < 4096) { if (!ended) out.onLine(l.trim()); }
             } catch (IOException e) { /* reported below */ }
             close();
             finish(end);

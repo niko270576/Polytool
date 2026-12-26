@@ -359,6 +359,18 @@ public class MainActivity extends Activity {
                 emit("kiosk", "on", on);
             }});
         }
+        /** Gives up Device Owner, so the app can be uninstalled without a factory reset. */
+        @JavascriptInterface public void releaseOwner() {
+            ui.post(new Runnable() { @Override public void run() {
+                if (!isOwner()) { emit("kiosk", "on", false); return; }
+                writeFile_("kiosk.txt", "0");
+                try { stopLockTask(); } catch (RuntimeException e) { /* was not locked */ }
+                setPersistentHome(false);
+                try { dpm.setLockTaskPackages(admin, new String[0]); dpm.clearDeviceOwnerApp(getPackageName()); }
+                catch (RuntimeException e) { emit("toast", "msg", "System mode was not removed: " + e.getMessage()); }
+                emit("kiosk", "on", false);
+            }});
+        }
         private void writeFile_(String name, String text) {
             try { File f = file(name); f.getParentFile().mkdirs(); java.io.FileOutputStream o = new java.io.FileOutputStream(f); o.write(text.getBytes("UTF-8")); o.close(); }
             catch (java.io.IOException e) { /* ignore */ }

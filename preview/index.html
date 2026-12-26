@@ -602,6 +602,7 @@ const LIB={"ir/tv.ir": "Filetype: IR library file\nVersion: 1\n#\nname: Power\nt
     hidConnect() { pc.on = true; paintPc(); send({ t: 'hid', state: 'connected', name: 'Test computer' }, 300); }, hidDisconnect() { pc.on = false; paintPc(); send({ t: 'hid', state: 'ready', name: '' }); },
     battery: () => 82, apps: () => send({ t: 'apps', list: APPS.map(n => ({ n, c: n })) }), openApp: n => send({ t: 'toast', msg: 'On the phone this would open: ' + n }),
     simOwner() { window.OWNER = true; send({ t: 'resume' }); send({ t: 'toast', msg: 'Simulation: now Device Owner.' }, 60); },
+    releaseOwner() { window.OWNER = window.KIOSK = false; send({ t: 'kiosk', on: false }); },
     kiosk(on) { if (!window.OWNER) { send({ t: 'toast', msg: 'Not Device Owner yet.' }); return; } window.KIOSK = on; send({ t: 'kiosk', on }); },
     chooseHome() { home = !home; send({ t: 'resume' }); send({ t: 'toast', msg: home ? 'Simulation: this is now the home screen.' : 'Simulation: back to the usual home screen.' }, 60); },
     tag(k, t) { tagText = k === 'off' ? '' : t; $('cardT').textContent = tagText ? 'The phone is sharing: ' + tagText : 'Open NFC, Read card'; return ''; },
@@ -1204,6 +1205,7 @@ const LIB={"ir/tv.ir": "Filetype: IR library file\nVersion: 1\n#\nname: Power\nt
       var on = info.kiosk;
       put(key(on ? 'Kiosk is on \u2014 tap to unlock' : 'Lock the phone into Polytool (kiosk)', function () { N.kiosk(!on); }, on ? 'row pick' : 'main row'));
       put(note('Kiosk pins Polytool fullscreen and blocks other apps and the status bar. Tap again to release.'));
+      put(key('Remove System mode', function () { form('Remove System mode?', [{ note: 'Polytool stops being Device Owner and can be uninstalled. Turning it on again needs a computer.' }], 'Remove', function () { N.releaseOwner(); }); }, 'row'));
     } else {
       put(note('By default Polytool is an app that also acts as the home screen. To run it as the phone\u2019s system software \u2014 start on boot, kiosk, take over the home \u2014 set it as Device Owner. This is a one-time setup and needs a computer.'));
       put(h2('One-time setup'),

@@ -2,7 +2,7 @@ import json,sys,os
 from playwright.sync_api import sync_playwright
 A=os.path.abspath('assets')
 MOCK='''(()=>{const fs={},L=window.LOG={ir:[],hid:[],calls:[]};const ev=(e,d=5)=>setTimeout(()=>window.onNative(e),d);const cb=(n)=>(...a)=>{L.calls.push([n,...a])};
-window.Native={info:()=>JSON.stringify({model:'Xiaomi Mi 9 Pro 5G',android:'11',sdk:30,ir:true,irRanges:[[30000,60000]],nfc:true,nfcOn:true,classic:true,bt:true,home:!!window.HOME,hce:true,sim:true,deviceOwner:!!window.OWNER,kiosk:!!window.KIOSK}),battery:()=>82,radioStart:()=>{L.calls.push(['radioStart']);ev({t:'radio',state:window.BOX===0?'unpaired':'connecting'},2);if(window.BOX!==0)ev({t:'radioLine',line:(window.CAPS||'POLYTOOL 2 OK SUB GPIO IR RFID IBTN')},30)},radioStop:cb('radioStop'),radioSend:l=>{L.calls.push(['rs',l]);ev({t:'radioLine',line:l.startsWith('TX')?'OK TX':l.startsWith('RX')?'OK RX':'OK IDLE'})},apps:()=>ev({t:'apps',list:[{n:'Settings',c:'s'},{n:'Camera',c:'k'},{n:'Phone',c:'t'}]}),openApp:cb('open'),chooseHome:()=>{window.HOME=true;ev({t:'resume'})},simOwner:()=>{window.OWNER=true;ev({t:'resume'})},kiosk:(on)=>{window.KIOSK=on;ev({t:'kiosk',on})},tag:(...a)=>{L.calls.push(['tag',...a]);return ''},
+window.Native={info:()=>JSON.stringify({model:'Xiaomi Mi 9 Pro 5G',android:'11',sdk:30,ir:true,irRanges:[[30000,60000]],nfc:true,nfcOn:true,classic:true,bt:true,home:!!window.HOME,hce:true,sim:true,deviceOwner:!!window.OWNER,kiosk:!!window.KIOSK}),battery:()=>82,radioStart:()=>{L.calls.push(['radioStart']);ev({t:'radio',state:window.BOX===0?'unpaired':'connecting'},2);if(window.BOX!==0)ev({t:'radioLine',line:(window.CAPS||'POLYTOOL 2 OK SUB GPIO IR RFID IBTN')},30)},radioStop:cb('radioStop'),radioSend:l=>{L.calls.push(['rs',l]);ev({t:'radioLine',line:l.startsWith('TX')?'OK TX':l.startsWith('RX')?'OK RX':'OK IDLE'})},apps:()=>ev({t:'apps',list:[{n:'Settings',c:'s'},{n:'Camera',c:'k'},{n:'Phone',c:'t'}]}),openApp:cb('open'),chooseHome:()=>{window.HOME=true;ev({t:'resume'})},simOwner:()=>{window.OWNER=true;ev({t:'resume'})},releaseOwner:()=>{window.OWNER=window.KIOSK=false;ev({t:'kiosk',on:false})},kiosk:(on)=>{window.KIOSK=on;ev({t:'kiosk',on})},tag:(...a)=>{L.calls.push(['tag',...a]);return ''},
 asset:n=>ASSETS[n],irSend:(id,f,c)=>{L.ir.push([f,c]);ev({t:'ir',id,err:''})},
 list:d=>JSON.stringify(Object.keys(fs).filter(k=>k.startsWith(d+'/')).map(k=>k.slice(d.length+1)).sort()),
 readFile:n=>{if(!(n in fs))throw Error('nofile');return fs[n]},writeFile:(n,t)=>{fs[n]=t;return true},deleteFile:n=>delete fs[n],
@@ -65,7 +65,7 @@ with sync_playwright() as p:
     tap('Simulate: set as Device Owner');pg.wait_for_timeout(200)
     assert pg.locator('#main button',has_text='Lock the phone').count()==1,'kiosk btn'
     pg.locator('#main button',has_text='Lock the phone').click();pg.wait_for_timeout(200)
-    assert 'Kiosk is on' in pg.inner_text('#main'),'kiosk on';shot('sysmode');back();pg.set_viewport_size({'width':320,'height':600});back();shot('small')
+    assert 'Kiosk is on' in pg.inner_text('#main'),'kiosk on';shot('sysmode');tap('Remove System mode');shot('release');pg.locator('#modal button.main').click();pg.wait_for_timeout(200);assert pg.locator('#main button',has_text='Simulate: set').count()==1,'released';back();pg.set_viewport_size({'width':320,'height':600});back();shot('small')
     print('overflow',pg.evaluate('document.documentElement.scrollWidth>innerWidth'),'errors',errs)
     b.close()
 from PIL import Image

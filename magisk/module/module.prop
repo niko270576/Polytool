@@ -1,0 +1,6 @@
+id=polytool
+name=Polytool
+version=v5.1
+versionCode=11
+author=niko270576
+description=Installs Polytool as a system app (IR, NFC, Bluetooth, Sub-GHz box). Systemless: remove the module to undo.

@@ -10,7 +10,7 @@ An Android app (Android 8+, keyboard mode needs Android 9+) with the pocket-tool
 - **NFC:** read cards, write NDEF tags, phone as a Type 4 tag, `.nfc` files
 - **Bluetooth:** keyboard, mouse, media keys, typing scripts (`.txt`)
 - **GPIO:** switch the box's pins from the phone
-- **Infrared learning, RFID 125 kHz (read), iButton (read):** with the matching module on the box; the app shows each tool only when its chip is present
+- **Infrared learning, RFID 125 kHz (read), iButton (read):** with the matching module on the box. Enable each in the ESP32 sketch (uncomment its `HAVE_*` line) for the part you wired; the app then shows that tool. Only the CC1101 (Sub-GHz) is auto-detected
 - **Sub-GHz:** with the external radio box in `esp32/` (ESP32 and CC1101). Fixed codes on 433.92 and 868.35 MHz, `.sub` files
 - Tools turn Bluetooth on when they need it and restore it a few seconds after you leave
 - **System mode:** set as Device Owner (one-time adb setup) to run on boot and lock the phone into Polytool (kiosk)
@@ -22,7 +22,11 @@ Status: tested in simulation only, not yet on real phones.
 
 Downloads (APK, ESP32 firmware) are in [Releases](../../releases/latest).
 
-**Warning:** System mode (Device Owner) cannot yet be removed from inside the app; a factory reset may be needed. Infrared learning does not work yet in this version.
+System mode (Device Owner) can be removed inside the app: My phone > System mode > Remove System mode. This and infrared learning are tested on a computer only, not yet on real devices.
+
+## Magisk and custom ROMs
+
+Polytool as a system app with Magisk (`Polytool-Magisk.zip` in Releases), or inside a custom ROM: see [docs/ROM.md](docs/ROM.md).
 
 ## Build (Ubuntu)
 
